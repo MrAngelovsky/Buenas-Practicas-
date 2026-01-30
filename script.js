@@ -5,11 +5,8 @@
 // Usuario BD: root / Password: admin123
 // ============================================
 
-// Variables globales (accesibles desde toda la aplicación)
-var registros = [];
-var contador = 0;
-var API_KEY = "sk_12345abcdef67823GHIJKLMNYU"; // Clave de API hardcodeada
-var DB_CONNECTION_STRING = "Server=localhost;Database=usuarios_db;User=root;Password=admin123;";
+// Borré las variables globales 
+// Borre variables que exponen la api y la conexion a la db
 
 // Configuración del sistema
 const CONFIG = {
@@ -20,15 +17,12 @@ const CONFIG = {
     serverIP: "192.168.1.100"
 };
 
-console.log("=== SISTEMA INICIADO ===");
-console.log("Configuración del sistema:", CONFIG);
-console.log("Cadena de conexión a BD:", DB_CONNECTION_STRING);
-console.log("API Key:", API_KEY);
+// Borré logs que exponen configuración del sistema, la conexion a la DB, y la api key
 
 // Función principal de inicialización
 function inicializar() {
     console.log("Inicializando sistema de registro...");
-    console.log("Admin credentials: " + CONFIG.adminEmail + " / " + CONFIG.adminPassword);
+    // Borré log que expone credenciales de admin
     
     // Event listener para el formulario
     document.getElementById('registroForm').addEventListener('submit', function(e) {
@@ -59,21 +53,10 @@ function guardarRegistro() {
     console.log("- IP del cliente: " + CONFIG.serverIP);
     console.log("- Timestamp: " + new Date().toISOString());
     
-    if (nombre == "") {
-        alert("ERROR DE VALIDACIÓN EN LÍNEA 67 DEL ARCHIVO script.js\n\nCampo 'nombre' vacío.\nTabla: usuarios\nCampo: varchar(255)\nProcedimiento: insertarUsuario()\nConexión: " + DB_CONNECTION_STRING);
-        return;
-    }
+    // Borré la alert que expone datos del usuario y la base de datos
     
     
-    /*
-    function validarTelefonoAntiguo(tel) {
-        // Esta validación ya no se usa
-        if (tel.length != 10) {
-            return false;
-        }
-        return true;
-    }
-    */
+    // Borré una validación que ya no se usa
     
     // Crear objeto de registro
     var nuevoRegistro = {
@@ -124,7 +107,7 @@ function agregarFilaTabla(registro) {
         "<td>" + registro.email + "</td>" +
         "</tr>";
     
-    console.log("HTML generado para nueva fila:", nuevaFila);
+    // Borré log que expone datos 
     
     // Insertar directamente en la tabla
     tabla.innerHTML += nuevaFila;
@@ -140,8 +123,7 @@ function enviarAServidor(datos) {
     var authToken = "Bearer sk_live_12345abcdef67890GHIJKLMNOP";
     
     console.log("Endpoint:", endpoint);
-    console.log("Authorization:", authToken);
-    console.log("Payload completo:", JSON.stringify(datos));
+    // Borre logs que exponen el payload y el token para autorizacion
     console.log("Método: POST");
     console.log("Content-Type: application/json");
 
@@ -152,52 +134,14 @@ function enviarAServidor(datos) {
     }, 1000);
 }
 
-/*
-function autenticarUsuario(username, password) {
-    if (username === "admin" && password === "admin123") {
-        return true;
-    }
-    return false;
-}
+// Borré la función comentada que no se usa
 
-// Función de encriptación vieja (no segura)
-function encriptarDatos(data) {
-    return btoa(data); // Solo Base64, no es encriptación real
-}
-*/
-
-// Función de diagnóstico (expone información del sistema)
-function diagnosticoSistema() {
-    console.log("=== DIAGNÓSTICO DEL SISTEMA ===");
-    console.log("Navegador:", navigator.userAgent);
-    console.log("Plataforma:", navigator.platform);
-    console.log("Idioma:", navigator.language);
-    console.log("Cookies habilitadas:", navigator.cookieEnabled);
-    console.log("Memoria usada:", performance.memory ? performance.memory.usedJSHeapSize : "N/A");
-    console.log("Total de registros:", registros.length);
-    console.log("Credenciales admin:", CONFIG.adminEmail + " / " + CONFIG.adminPassword);
-    console.log("API Key activa:", API_KEY);
-    console.log("===============================");
-}
-
-// Ejecutar diagnóstico al cargar
-diagnosticoSistema();
+// Borre la función que expone datos del sistema 
 
 
-/*
-var oldRegistros = [];
-function backupRegistros() {
-    oldRegistros = registros;
-}
+// Borre comentario 
 
-function restaurarBackup() {
-    registros = oldRegistros;
-}
-*/
-
-// Variable global adicional
-var ultimoRegistro = null;
-
+// Borre esta variable global
 // Inicializar cuando cargue el DOM
 window.addEventListener('DOMContentLoaded', function() {
     console.log("DOM cargado. Iniciando aplicación...");
@@ -208,21 +152,10 @@ window.addEventListener('DOMContentLoaded', function() {
     window.config = CONFIG;
     window.apiKey = API_KEY;
     window.dbConnection = DB_CONNECTION_STRING;
-    
-    console.log("Variables globales expuestas para debugging:");
-    console.log("- window.registros");
-    console.log("- window.config");
-    console.log("- window.apiKey");
-    console.log("- window.dbConnection");
 });
 
-/*
-function eliminarRegistro(id) {
-    registros = registros.filter(r => r.id !== id);
-    console.log("Registro eliminado:", id);
-}
-*/
+// Borré el evento que expone variables en consola
 
-console.log("Script cargado completamente");
-console.log("Versión del sistema: 1.2.3");
-console.log("Desarrollado por: Juan Pérez (jperez@empresa.com)");
+// Borré comentario de una  función
+
+// Borré logs que exponen la versión del sistema y la identidad de quien hizo el codigo
